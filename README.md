@@ -16,6 +16,9 @@ The Boot sequence: It will forcefully enable the GPIO power rail and instantly i
 The F7 Cycler: I went ahead and added the math for Fn + F7 (_Q10). If you press it, it will natively read the state (KBLV), increment it, and cycle through the PWM values (Off -> Low -> Med -> Max) completely bypassing macOS.
 Open MaciASL, clear out the old file, and paste this:
 Code snippet
+
+
+
 DefinitionBlock ("", "SSDT", 2, "HACK", "AsusFix", 0x00000000)
 {
     // --------------------------------------------------------
@@ -120,5 +123,8 @@ DefinitionBlock ("", "SSDT", 2, "HACK", "AsusFix", 0x00000000)
         }
     }
 }
+
+
+            
 Compile the file, make sure there are 0 errors, and save it as SSDT-AsusFix.aml into your EFI/OC/ACPI folder. Reboot and Reset NVRAM.
 Because this is speaking the exact PWM dialect of your specific EC, the lights will absolutely fire up on boot and stay locked on!
